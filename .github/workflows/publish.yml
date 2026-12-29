@@ -54,7 +54,7 @@ jobs:
           fi
       - name: Push spec through the RapidAPI Platform API (experimental, Enterprise Hub)
         if: steps.gate.outputs.run == 'true'
-        uses: RapidAPI/create_or_update_rapidapi_listing@v0
+        uses: RapidAPI/create_or_update_rapidapi_listing@4590a109931fe324ceaa8144b8d9f58df226a7b3 # no release tags exist; pinned to main (last push 2023-04-27)
         with:
           spec_path: openapi/crossly-rapidapi.json
           owner_id: ${{ secrets.RAPIDAPI_OWNER_ID }}

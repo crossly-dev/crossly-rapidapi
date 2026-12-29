@@ -25,7 +25,7 @@ If RapidAPI ever opens the Platform API to public-hub providers, `.github/workfl
 | --- | --- |
 | API name | `Crossly` (taken from `info.title`; cannot be changed later) |
 | Category | `eCommerce` (the Hub's exact category list is rendered client-side and could not be fetched; if `eCommerce` is not offered pick the closest of Commerce / eCommerce) |
-| Short description | `Crosslisting API for resellers: list once, sell on eBay, Poshmark, Mercari, Depop, Etsy and Shopify.` (99 characters; RapidAPI documents no limit, the tile truncates long text) |
+| Short description | `Crosslisting API for resellers: list an item once and sell it on the marketplaces you use.` (90 characters; RapidAPI documents no limit, the tile truncates long text) |
 | Website | https://crossly.net |
 | Terms of use | https://crossly.net/legal/terms |
 | Privacy policy | https://crossly.net/legal/privacy |
@@ -37,7 +37,7 @@ If RapidAPI ever opens the Platform API to public-hub providers, `.github/workfl
 
 ### Tags / keywords
 
-`crosslisting`, `reselling`, `ecommerce`, `inventory`, `orders`, `ebay`, `poshmark`, `mercari`, `depop`, `etsy`, `shopify`, `marketplace`, `listings`, `webhooks`
+`crosslisting`, `reselling`, `ecommerce`, `inventory`, `orders`, `marketplace`, `listings`, `offers`, `analytics`, `webhooks`
 
 (RapidAPI "tags" are admin-defined name/value badges; on the public hub add keywords wherever the UI offers a tag field, and repeat them in the long description.)
 
@@ -62,7 +62,7 @@ If the importer drops the bearer scheme, rebuild with `node scripts/build-spec.m
 ```markdown
 # Crossly API
 
-Crossly is a crosslisting platform for resellers. Add an item once, list it on eBay, Poshmark, Mercari, Depop, Etsy, Shopify and more, and manage inventory, orders and offers in one place. This API is the seller side of Crossly: everything you can do in the app, from your code.
+Crossly is a crosslisting platform for resellers. Add an item once, list it on the marketplaces you sell on, and manage inventory, orders and offers in one place. This API is the seller side of Crossly: everything you can do in the app, from your code.
 
 ## What you can do
 

@@ -176,7 +176,7 @@ const doc = {
     title: 'Crossly',
     version: upstream.info?.version || '1.0.0',
     description:
-      'Crossly is a crosslisting platform for resellers: add an item once, list it on eBay, Poshmark, Mercari, Depop, Etsy, Shopify and more, and manage inventory, orders and offers in one place. This API covers the core seller workflow: inventory, listings, orders, sales, offers, analytics, webhooks and marketplace connections. Authenticate with a Crossly Personal Access Token (crossly_pat_…) sent as a Bearer token.',
+      'Crossly is a crosslisting platform for resellers: add an item once, list it on the marketplaces you sell on, and manage inventory, orders and offers in one place. This API covers the core seller workflow: inventory, listings, orders, sales, offers, analytics, webhooks and marketplace connections. Authenticate with a Crossly Personal Access Token (crossly_pat_…) sent as a Bearer token.',
     termsOfService: 'https://crossly.net/legal/terms',
     contact: { name: 'Crossly support', email: 'support@crossly.net', url: 'https://crossly.net/docs' },
     license: { name: 'Crossly Terms of Service', url: 'https://crossly.net/legal/terms' },

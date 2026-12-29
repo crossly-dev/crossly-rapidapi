@@ -17,7 +17,7 @@
 
 ## What this is
 
-[Crossly](https://crossly.net) is a crosslisting platform for resellers: add an item once, list it on eBay, Poshmark, Mercari, Depop, Etsy, Shopify and more, with inventory, orders and offers in one place. The full seller OpenAPI spec has about 3,300 operations and 15 MB, far too big for a marketplace listing. This repo builds a **58-operation core slice** (`openapi/crossly-rapidapi.json`, 433 KB) and holds everything for the RapidAPI Hub listing.
+[Crossly](https://crossly.net) is a crosslisting platform for resellers: add an item once, list it on the marketplaces you sell on, with inventory, orders and offers in one place. The full seller OpenAPI spec has about 3,300 operations and 15 MB, far too big for a marketplace listing. This repo builds a **58-operation core slice** (`openapi/crossly-rapidapi.json`, 433 KB) and holds everything for the RapidAPI Hub listing.
 
 | Tag | Operations |
 | --- | --- |

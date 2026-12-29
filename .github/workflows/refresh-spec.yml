@@ -9,6 +9,7 @@ on:
     - cron: '17 5 * * *'
 permissions:
   contents: write
+  issues: write
 jobs:
   refresh:
     runs-on: ubuntu-latest
@@ -21,6 +22,7 @@ jobs:
       - run: node scripts/build-spec.mjs --spec "$RUNNER_TEMP/seller.json"
       - run: node scripts/validate.mjs
       - name: Commit when changed
+        id: commit
         run: |
           if git diff --quiet; then echo "Curated spec is current."; exit 0; fi
           git config user.name "github-actions[bot]"
@@ -28,3 +30,15 @@ jobs:
           git add -A
           git commit -m "Refresh curated spec from the live OpenAPI spec"
           git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      # RapidAPI's publishing API is for Enterprise Hub customers only, so the import into Studio is by hand:
+      # this keeps ONE open issue saying it is due.
+      - name: Say the spec needs importing into RapidAPI Studio
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Import the refreshed spec into RapidAPI Studio"
+          body="The curated spec changed in $(git rev-parse --short HEAD). In RapidAPI Studio open Crossly, then Hub Listing, Definitions, CI/CD, Import OpenAPI, and upload openapi/crossly-rapidapi.json from main. Close this issue when done. Steps: LISTING.md."
+          n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "$title in:title" --json number --jq '.[0].number')
+          if [ -n "$n" ]; then gh issue comment "$n" --repo "$GITHUB_REPOSITORY" --body "$body"; else gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"; fi

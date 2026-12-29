@@ -6,7 +6,7 @@
       "name": "Crossly support",
       "url": "https://crossly.net/docs"
     },
-    "description": "Crossly is a crosslisting platform for resellers: add an item once, list it on eBay, Poshmark, Mercari, Depop, Etsy, Shopify and more, and manage inventory, orders and offers in one place. This API covers the core seller workflow: inventory, listings, orders, sales, offers, analytics, webhooks and marketplace connections. Authenticate with a Crossly Personal Access Token (crossly_pat_…) sent as a Bearer token.",
+    "description": "Crossly is a crosslisting platform for resellers: add an item once, list it on the marketplaces you sell on, and manage inventory, orders and offers in one place. This API covers the core seller workflow: inventory, listings, orders, sales, offers, analytics, webhooks and marketplace connections. Authenticate with a Crossly Personal Access Token (crossly_pat_…) sent as a Bearer token.",
     "license": {
       "name": "Crossly Terms of Service",
       "url": "https://crossly.net/legal/terms"
@@ -11384,6 +11384,22 @@
         ],
         "type": "object"
       },
+      "IdNameItem": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object"
+      },
       "IdResponse": {
         "additionalProperties": false,
         "properties": {
@@ -11436,7 +11452,7 @@
           },
           "rules": {
             "items": {
-              "$ref": "#/components/schemas/ListIntegrationQuickbookTaxCodesItem"
+              "$ref": "#/components/schemas/IdNameItem"
             },
             "type": "array"
           },
@@ -11627,22 +11643,6 @@
         },
         "required": [
           "data"
-        ],
-        "type": "object"
-      },
-      "ListIntegrationQuickbookTaxCodesItem": {
-        "additionalProperties": false,
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "name"
         ],
         "type": "object"
       },
@@ -13613,7 +13613,7 @@
             "type": "string"
           },
           "needsFulfillmentAt": {
-            "description": "1864 — when the order last ENTERED the ship queue (status needs_fulfillment): the insert for an order created there (the column default), and again whenever a later write moves it back in. The order of GET /v1/orders?sort=needsFulfillmentAt, which the MCP event crossly.order.needs_shipping reads.",
+            "description": "1864: when the order last ENTERED the ship queue (api-orders services/orders/ship-queue-stamp.ts has the rule).",
             "format": "date-time",
             "nullable": true,
             "type": "string"

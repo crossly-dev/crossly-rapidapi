@@ -1,0 +1,64 @@
+name: publish
+# RapidAPI's Platform API (and the official create_or_update_rapidapi_listing Action built on it) is documented
+# as ENTERPRISE HUB ONLY. On the public hub (rapidapi.com) the supported route is the Studio UI:
+#   My APIs > <Crossly> > Hub Listing > Definitions > CI/CD > Import OpenAPI.
+# This workflow therefore (1) always validates the spec and attaches it as a downloadable artifact with the
+# manual steps in the run summary, and (2) ONLY IF you set the secrets below, attempts the official Action as an
+# experiment (it will fail on a public-hub account; that failure is expected and does not hide anything).
+on:
+  workflow_dispatch:
+    inputs:
+      try_platform_api:
+        description: 'Also try the RapidAPI Platform API Action (needs secrets; documented Enterprise-only)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
+      RAPIDAPI_IDENTITY_KEY: ${{ secrets.RAPIDAPI_IDENTITY_KEY }}
+      RAPIDAPI_OWNER_ID: ${{ secrets.RAPIDAPI_OWNER_ID }}
+      RAPIDAPI_GRAPHQL_HOST: ${{ secrets.RAPIDAPI_GRAPHQL_HOST }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node scripts/validate.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crossly-rapidapi-openapi
+          path: openapi/crossly-rapidapi.json
+      - name: Manual import steps
+        run: |
+          {
+            echo "## Import into RapidAPI (manual, public hub)"
+            echo "1. Download the **crossly-rapidapi-openapi** artifact below (or use openapi/crossly-rapidapi.json from the repo)."
+            echo "2. rapidapi.com/studio > Crossly > Hub Listing > Definitions > CI/CD > Import OpenAPI > upload the file."
+            echo "3. Re-check Gateway and Monetize settings per LISTING.md."
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Platform API prerequisites
+        id: gate
+        run: |
+          if [ "${{ inputs.try_platform_api }}" != "true" ]; then echo "run=false" >> "$GITHUB_OUTPUT"; echo "Platform API attempt not requested."; exit 0; fi
+          missing=""
+          for v in RAPIDAPI_KEY RAPIDAPI_OWNER_ID RAPIDAPI_GRAPHQL_HOST; do [ -n "${!v}" ] || missing="$missing $v"; done
+          if [ -n "$missing" ]; then
+            echo "::warning::Skipping the Platform API attempt: missing secrets:$missing. Use the manual import (see run summary)."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Push spec through the RapidAPI Platform API (experimental, Enterprise Hub)
+        if: steps.gate.outputs.run == 'true'
+        uses: RapidAPI/create_or_update_rapidapi_listing@v0
+        with:
+          spec_path: openapi/crossly-rapidapi.json
+          owner_id: ${{ secrets.RAPIDAPI_OWNER_ID }}
+          x_rapidapi_key: ${{ secrets.RAPIDAPI_KEY }}
+          x_rapidapi_identity_key: ${{ secrets.RAPIDAPI_IDENTITY_KEY }}
+          x_rapidapi_graphql_host: ${{ secrets.RAPIDAPI_GRAPHQL_HOST }}
+          graphql_url: https://${{ secrets.RAPIDAPI_GRAPHQL_HOST }}/

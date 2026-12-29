@@ -1,0 +1,7 @@
+extends:
+  - minimal
+rules:
+  no-empty-servers: error
+  operation-operationId: error
+  operation-summary: error
+  operation-4xx-response: warn

@@ -1,0 +1,27 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  spec:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Validate structure
+        run: node scripts/validate.mjs
+      - name: Lint with Redocly
+        run: npx --yes @redocly/cli@1 lint openapi/crossly-rapidapi.json --config redocly.yaml
+      - name: Build is reproducible from the committed spec snapshot
+        run: |
+          curl -sSfL --retry 3 -o "$RUNNER_TEMP/seller.json" https://crossly.net/openapi/seller.json
+          node scripts/build-spec.mjs --spec "$RUNNER_TEMP/seller.json" --out "$RUNNER_TEMP/rebuilt.json"
+          if ! cmp -s "$RUNNER_TEMP/rebuilt.json" openapi/crossly-rapidapi.json; then
+            echo "::warning::Committed spec differs from a fresh build of the live spec. The daily refresh-spec workflow will commit it."
+          fi

@@ -1,0 +1,53 @@
+{
+  "groups": {
+    "Account": ["GET /v1/me", "GET /v1/membership"],
+    "Inventory": [
+      "GET /v1/inventory", "POST /v1/inventory",
+      "GET /v1/inventory/{id}", "PATCH /v1/inventory/{id}", "DELETE /v1/inventory/{id}",
+      "POST /v1/inventory/bulk-quantity", "POST /v1/inventory/{id}/adjust",
+      "GET /v1/inventory/adjustments", "GET /v1/inventory/facets", "GET /v1/inventory/sku-exists",
+      "GET /v1/locations"
+    ],
+    "Listings": [
+      "GET /v1/listings", "POST /v1/listings",
+      "GET /v1/listings/{id}", "PATCH /v1/listings/{id}", "DELETE /v1/listings/{id}",
+      "POST /v1/listings/{id}/duplicate", "GET /v1/listings/{id}/readiness",
+      "GET /v1/listings/issues", "GET /v1/listings/scheduled", "GET /v1/listings/publish-tasks",
+      "GET /v1/listings/tags", "POST /v1/listings/bulk-delist", "POST /v1/listings/bulk-relist"
+    ],
+    "Orders": [
+      "GET /v1/orders", "GET /v1/orders/{id}", "PATCH /v1/orders/{id}",
+      "GET /v1/orders/counts", "GET /v1/orders/{id}/shipments",
+      "POST /v1/orders/{id}/tracking", "POST /v1/orders/{id}/correct-tracking",
+      "POST /v1/orders/{id}/cancel", "POST /v1/orders/{id}/message"
+    ],
+    "Sales": ["GET /v1/sales"],
+    "Offers": [
+      "GET /v1/offers", "GET /v1/offers/received", "POST /v1/offers/{id}/respond",
+      "GET /v1/offer-rules", "GET /v1/offer-rules/{id}"
+    ],
+    "Analytics": [
+      "GET /v1/analytics/summary", "GET /v1/analytics/today", "GET /v1/analytics/overview",
+      "GET /v1/analytics/by-platform", "GET /v1/analytics/timeseries"
+    ],
+    "Webhooks": [
+      "GET /v1/webhooks", "POST /v1/webhooks", "PATCH /v1/webhooks/{id}", "DELETE /v1/webhooks/{id}",
+      "POST /v1/webhooks/{id}/test", "GET /v1/webhooks/events", "GET /v1/webhooks/types",
+      "GET /v1/webhooks/{id}/deliveries"
+    ],
+    "Platforms": [
+      "GET /v1/platforms", "GET /v1/platforms/limits", "GET /v1/connections", "GET /v1/connections/health"
+    ]
+  },
+  "tagDescriptions": {
+    "Account": "Who you are: the account behind the token.",
+    "Inventory": "Items you own: stock, cost, SKUs and locations.",
+    "Listings": "Marketplace listings created from your inventory: crosspost, edit, delist, relist.",
+    "Orders": "Orders from every connected marketplace: status, tracking, messages.",
+    "Sales": "Sale records across marketplaces.",
+    "Offers": "Buyer offers and automatic offer rules.",
+    "Analytics": "Sales and profit numbers.",
+    "Webhooks": "Push events to your own URL: sales, orders, listings, offers.",
+    "Platforms": "Supported marketplaces and the connections you have made to them."
+  }
+}

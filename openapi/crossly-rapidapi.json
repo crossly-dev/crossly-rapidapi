@@ -6808,9 +6808,7 @@
       "CreateListingBulkDeleteResponse": {
         "additionalProperties": false,
         "properties": {
-          "bulkJobId": {
-            "nullable": true
-          },
+          "bulkJobId": {},
           "message": {
             "type": "string"
           }

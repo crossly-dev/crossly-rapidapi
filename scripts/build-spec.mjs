@@ -74,6 +74,17 @@ function trimDescriptions(v, inSchema = false) {
   }
   return v;
 }
+// OpenAPI 3.0 requires `type` next to `nullable`; upstream has a few bare `{nullable:true}` (= any value). Drop the flag.
+function fixNullable(v) {
+  if (Array.isArray(v)) return v.map(fixNullable);
+  if (v && typeof v === 'object') {
+    const o = {};
+    for (const [k, val] of Object.entries(v)) o[k] = fixNullable(val);
+    if (o.nullable === true && o.type === undefined && !o.$ref && !o.allOf && !o.oneOf && !o.anyOf) delete o.nullable;
+    return o;
+  }
+  return v;
+}
 function refsOf(v, out = new Set()) {
   if (Array.isArray(v)) v.forEach((x) => refsOf(x, out));
   else if (v && typeof v === 'object') {
@@ -181,7 +192,7 @@ const doc = {
   paths: Object.fromEntries(
     Object.keys(paths).sort((a, b) => (a < b ? -1 : 1)).map((p) => [p, paths[p]]),
   ),
-  components: trimDescriptions(components),
+  components: fixNullable(trimDescriptions(components)),
 };
 
 // Stable key order inside each object, but keep the conventional order at the top levels.

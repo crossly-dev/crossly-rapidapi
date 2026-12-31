@@ -15581,8 +15581,8 @@
               "shipped",
               "delivered",
               "disputed",
-              "label_purchased",
-              "in_transit"
+              "in_transit",
+              "label_purchased"
             ],
             "type": "string"
           },

@@ -5653,7 +5653,16 @@
                 }
               }
             },
-            "description": "OK"
+            "description": "OK",
+            "headers": {
+              "Location": {
+                "description": "The address of the webhook just created: https://crossly.net/api/v1/webhooks/{id}. Send DELETE to it to remove the webhook, PATCH to edit it. Sent on the first answer and on an idempotent replay alike.",
+                "schema": {
+                  "format": "uri",
+                  "type": "string"
+                }
+              }
+            }
           },
           "400": {
             "content": {
